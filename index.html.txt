@@ -223,31 +223,4 @@ observer.observe(document.body, { attributes: true, subtree: true });
 </body>
 </html>
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>Test Page</title>
-  <style>
-    body {
-      margin: 0;
-      height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      background: pink;
-      font-family: Arial, sans-serif;
-    }
-    h1 {
-      color: #000;
-      background: #fff;
-      padding: 20px 40px;
-      border-radius: 12px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-    }
-  </style>
-</head>
-<body>
-  <h1>🎉 IT WORKS 🎉</h1>
-</body>
-</html>
+
