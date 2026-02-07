@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Tiddi ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; font-family: 'Patrick Hand', cursive; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(#ffd6e8, #ffc1dc);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* sections */
+.section {
+  display: none;
+  width: 90%;
+  max-width: 600px;
+}
+.section.active { display: block; }
+
+/* cards */
+.card {
+  background: #fffaf0;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+  text-align: center;
+}
+
+/* buttons */
+button {
+  margin-top: 20px;
+  padding: 12px 25px;
+  font-size: 18px;
+  border: none;
+  border-radius: 14px;
+  background: #ff5fa2;
+  color: white;
+  cursor: pointer;
+}
+button:hover { background: #ff3c8d; }
+
+/* password */
+input {
+  padding: 12px;
+  font-size: 18px;
+  border-radius: 12px;
+  border: 1px solid #ccc;
+}
+
+/* memories */
+.memories img {
+  width: 100%;
+  border-radius: 16px;
+  margin: 10px 0;
+}
+
+/* roses */
+.roses {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+}
+.rose {
+  font-size: 60px;
+  cursor: pointer;
+}
+.rose:hover { transform: scale(1.2); }
+
+/* letter */
+.paper {
+  background: repeating-linear-gradient(
+    to bottom,
+    #fffdf6,
+    #fffdf6 26px,
+    #f2cbd6 27px
+  );
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+  text-align: left;
+}
+.line {
+  border-bottom: 1px solid #f0c4d6;
+  padding: 8px 5px;
+  font-size: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 1️⃣ OPENING -->
+<div class="section active" id="open">
+  <div class="card">
+    <h1>💌 A Special Valentine</h1>
+    <p>Only for my Tiddi ❤️</p>
+    <button onclick="go('pass')">Open</button>
+  </div>
+</div>
+
+<!-- 2️⃣ PASSWORD -->
+<div class="section" id="pass">
+  <div class="card">
+    <h2>🔐 Enter Password</h2>
+    <input type="password" id="password" placeholder="Password">
+    <br>
+    <button onclick="checkPass()">Unlock</button>
+    <p id="error" style="color:red;"></p>
+  </div>
+</div>
+
+<!-- 3️⃣ MEMORIES -->
+<div class="section" id="memories">
+  <div class="card memories">
+    <h2>Our Memories 💖</h2>
+
+    <!-- 🔁 Replace image URLs -->
+    <img src="https://i.postimg.cc/NjGnRysp/Whats-App-Image-2026-02-07-at-12-24-48-PM.jpg">
+    <img src="https://i.postimg.cc/cL1zfKxF/Whats-App-Image-2026-02-07-at-12-24-49-PM.jpg">
+    <img src="https://i.postimg.cc/1XxTFJXr/Whats-App-Image-2026-02-07-at-12-24-49-PM-(1).jpg">
+
+    <button onclick="go('roses')">Pick a Rose 🌹</button>
+  </div>
+</div>
+
+<!-- 4️⃣ ROSE PICKING -->
+<div class="section" id="roses">
+  <div class="card">
+    <h2>Pick a Rose 🌹</h2>
+    <div class="roses">
+      <div class="rose" onclick="wrong()">🌹</div>
+      <div class="rose" onclick="right()">🌹</div>
+      <div class="rose" onclick="wrong()">🌹</div>
+    </div>
+    <p id="roseMsg"></p>
+  </div>
+</div>
+
+<!-- 5️⃣ FINAL LETTER -->
+<div class="section" id="letter">
+  <div class="paper" id="text"></div>
+</div>
+
+<script>
+const PASSWORD = "SHEE4058";
+
+function go(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function checkPass() {
+  if (document.getElementById("password").value === PASSWORD) {
+    go('memories');
+  } else {
+    document.getElementById("error").innerText = "Wrong password 💔";
+  }
+}
+
+function wrong() {
+  document.getElementById("roseMsg").innerText = "Try again my love 💕";
+}
+
+function right() {
+  document.getElementById("roseMsg").innerText = "This rose is special 🌹💖";
+  setTimeout(() => go('letter'), 1500);
+}
+
+/* TYPEWRITER LETTER */
+const lines = [
+  "My Tiddi ❤️",
+  "I love you my love. Aap meri jaan hain aur hamesha rahain gi.",
+  "Main hamesha aap ke saath hoon — kabhi bhi aap ko chor kar nahi jaunga ❤️",
+  "Meri shehzadi bachi ho tum… uhmaaah 😘💋",
+  "You are my favorite thought of the day, my life, my love — meri Tiddi kaloo 🤍",
+  "With you, love feels gentle, warm, and forever.",
+  "I don’t need perfect moments — I just need you in all of them.",
+  "",
+  "Forever yours,",
+  "Tayyab ❤️"
+];
+
+let i = 0;
+
+function typeWriter() {
+  if (i >= lines.length) return;
+  const container = document.getElementById("text");
+  const div = document.createElement("div");
+  div.className = "line";
+  container.appendChild(div);
+
+  let j = 0;
+  const interval = setInterval(() => {
+    div.textContent += lines[i].charAt(j);
+    j++;
+    if (j === lines[i].length) {
+      clearInterval(interval);
+      i++;
+      setTimeout(typeWriter, 400);
+    }
+  }, 35);
+}
+
+/* start typing when letter opens */
+const observer = new MutationObserver(() => {
+  if (document.getElementById("letter").classList.contains("active")) {
+    typeWriter();
+    observer.disconnect();
+  }
+});
+observer.observe(document.body, { attributes: true, subtree: true });
+</script>
+
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Test Page</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: pink;
+      font-family: Arial, sans-serif;
+    }
+    h1 {
+      color: #000;
+      background: #fff;
+      padding: 20px 40px;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+  </style>
+</head>
+<body>
+  <h1>🎉 IT WORKS 🎉</h1>
+</body>
+</html>
